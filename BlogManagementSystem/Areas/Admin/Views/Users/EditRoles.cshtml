@@ -1,0 +1,116 @@
+﻿@model BlogManagementSystem.ViewModels.EditUserRolesVm
+@{
+    ViewData["Title"] = "Edit User Roles";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+    <div>
+        <h2 class="mb-1"><i class="bi bi-sliders me-2"></i>Edit Roles</h2>
+        <div class="text-muted">Update permissions and lock status for this user.</div>
+    </div>
+
+    <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to Users
+    </a>
+</div>
+
+<div class="row g-3">
+    <!-- User Info -->
+    <div class="col-12 col-lg-4">
+        <div class="card shadow-soft h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-light text-dark border">
+                        <i class="bi bi-person-circle"></i>
+                    </span>
+                    <h5 class="mb-0">User</h5>
+                </div>
+
+                <div class="fw-semibold fs-5">@Model.UserName</div>
+                <div class="text-muted small mt-1">
+                    <i class="bi bi-hash me-1"></i>@Model.UserId
+                </div>
+
+                <hr />
+
+                <div class="text-muted small">
+                    Tip: Admins can access everything. Authors can create/edit their own posts. Readers are default.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permissions -->
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-soft">
+            <div class="card-body">
+                <h5 class="mb-1"><i class="bi bi-shield-check me-2"></i>Permissions</h5>
+                <div class="text-muted mb-3">Choose what this user can do.</div>
+
+                <form asp-area="Admin"
+                      asp-controller="Users"
+                      asp-action="EditRoles"
+                      asp-route-id="@Model.UserId"
+                      method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="UserId" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded">
+                                <div class="form-check">
+                                    <input class="form-check-input" asp-for="IsAdmin" />
+                                    <label class="form-check-label fw-semibold">
+                                        <i class="bi bi-shield-lock me-1 text-danger"></i> Admin
+                                    </label>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    Full access: users, posts, moderation, categories, tags.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded">
+                                <div class="form-check">
+                                    <input class="form-check-input" asp-for="IsAuthor" />
+                                    <label class="form-check-label fw-semibold">
+                                        <i class="bi bi-pencil-square me-1 text-success"></i> Author
+                                    </label>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    Can create and manage their own posts.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="p-3 border rounded bg-light">
+                                <div class="form-check">
+                                    <input class="form-check-input" asp-for="LockoutEnabled" />
+                                    <label class="form-check-label fw-semibold">
+                                        <i class="bi bi-lock-fill me-1 text-warning"></i> Lock account
+                                    </label>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    Locked users cannot login until unlocked.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </a>
+
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-check-circle me-1"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

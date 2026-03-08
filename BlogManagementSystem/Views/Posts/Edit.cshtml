@@ -1,0 +1,102 @@
+﻿@model BlogManagementSystem.ViewModels.PostEditVm
+@{
+    ViewData["Title"] = "Edit Post";
+    var selected = Model.SelectedTagIds?.ToHashSet() ?? new HashSet<int>();
+}
+
+<h2 class="mb-3">Edit Post</h2>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input asp-for="Post.Title" class="form-control" />
+        <span asp-validation-for="Post.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Excerpt</label>
+        <textarea asp-for="Post.Excerpt" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select asp-for="Post.CategoryId" class="form-select">
+            <option value="">-- Select category --</option>
+            @foreach (var c in Model.AllCategories)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tags</label>
+        <div class="border rounded p-2">
+            @if (!Model.AllTags.Any())
+            {
+                <div class="text-muted">No tags created yet.</div>
+            }
+            else
+            {
+                <div class="row">
+                    @foreach (var t in Model.AllTags)
+                    {
+                        var isChecked = selected.Contains(t.Id);
+
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="SelectedTagIds"
+                                       value="@t.Id"
+                                       id="tag_@t.Id"
+                                       @(isChecked ? "checked" : "") />
+                                <label class="form-check-label" for="tag_@t.Id">@t.Name</label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Content</label>
+        <textarea id="postContent" asp-for="Post.Content" class="form-control" rows="10"></textarea>
+        <span asp-validation-for="Post.Content" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="publish" value="true" id="publishNow"
+               @(Model.Post.Published ? "checked disabled" : "") />
+        <label class="form-check-label" for="publishNow">
+            @(Model.Post.Published ? "Already published" : "Publish now")
+        </label>
+    </div>
+
+    <button class="btn btn-success" type="submit">Save Changes</button>
+    <a asp-action="Manage" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+      if (typeof tinymce !== 'undefined') {
+        tinymce.init({
+          selector: '#postContent',
+          height: 500,
+          menubar: false,
+          plugins: 'advlist autolink lists link image charmap preview anchor searchreplace wordcount code fullscreen insertdatetime media table paste',
+          toolbar: 'undo redo | formatselect | bold italic underline | alignleft aligncenter alignright | bullist numlist outdent indent | link image media | code',
+          content_style: "body { font-family:Helvetica,Arial,sans-serif; font-size:14px }",
+          setup: function (editor) {
+            editor.on('change', function () { editor.save(); });
+          }
+        });
+      }
+    </script>
+}

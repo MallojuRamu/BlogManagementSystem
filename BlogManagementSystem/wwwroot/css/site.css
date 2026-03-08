@@ -1,0 +1,257 @@
+/* ================================
+   BASE SETTINGS
+================================ */
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+/* ================================
+   VIBRANT PROFESSIONAL THEME
+================================ */
+
+:root {
+    --brand-1: #4f46e5;
+    --brand-2: #0ea5e9;
+    --brand-3: #22c55e;
+    --brand-4: #f97316;
+    --brand-5: #ec4899;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --card: rgba(255,255,255,0.85);
+    --border: rgba(15, 23, 42, 0.08);
+}
+
+/* ===== Background with soft colorful glow ===== */
+
+body {
+    color: var(--ink);
+    background: radial-gradient(circle at 12% 12%, rgba(79,70,229,0.28), transparent 45%), radial-gradient(circle at 88% 18%, rgba(14,165,233,0.25), transparent 45%), radial-gradient(circle at 30% 95%, rgba(34,197,94,0.20), transparent 45%), linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    min-height: 100vh;
+}
+
+/* ================================
+   PAGE WRAPPER
+================================ */
+
+.container.page {
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+/* ================================
+   CARDS
+================================ */
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.06);
+    transition: all 0.2s ease;
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+    }
+
+/* ================================
+   HEADINGS
+================================ */
+
+h1, h2, h3 {
+    font-weight: 800;
+}
+
+h2 {
+    background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ================================
+   NAVBAR (COMPACT + CLEAN)
+================================ */
+
+.navbar {
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(238,242,255,0.9));
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.navbar-nav {
+    gap: 4px;
+    flex-wrap: wrap; /* prevents overflow */
+}
+
+    .navbar-nav .nav-item {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-nav .nav-link {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px;
+        padding: 6px 10px !important;
+        border-radius: 10px !important;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 1;
+        color: #0f172a !important;
+        white-space: nowrap;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .navbar-nav .nav-link i {
+            font-size: 15px;
+            opacity: 0.9;
+            color: #334155;
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Hover */
+        .navbar-nav .nav-link:hover {
+            background: rgba(79,70,229,0.12);
+            color: var(--brand-1) !important;
+        }
+
+            .navbar-nav .nav-link:hover i {
+                color: var(--brand-1);
+            }
+
+        /* Active */
+        .navbar-nav .nav-link.active {
+            background: linear-gradient(90deg, rgba(79,70,229,0.18), rgba(14,165,233,0.14)) !important;
+            color: var(--brand-1) !important;
+            box-shadow: inset 0 0 0 1px rgba(79,70,229,0.18);
+        }
+
+/* ================================
+   BUTTONS
+================================ */
+
+.btn-primary {
+    border: none;
+    background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+    box-shadow: 0 10px 20px rgba(79,70,229,0.18);
+}
+
+    .btn-primary:hover {
+        filter: brightness(1.05);
+    }
+
+.btn-success {
+    border: none;
+    background: linear-gradient(90deg, var(--brand-3), #16a34a);
+}
+
+.btn-danger {
+    border: none;
+    background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+/* ================================
+   BADGES
+================================ */
+
+.badge {
+    border-radius: 999px;
+}
+
+    .badge.bg-primary {
+        background: linear-gradient(90deg, var(--brand-1), var(--brand-2)) !important;
+    }
+
+    .badge.bg-success {
+        background: linear-gradient(90deg, var(--brand-3), #16a34a) !important;
+    }
+
+    .badge.bg-danger {
+        background: linear-gradient(90deg, #ef4444, #f97316) !important;
+    }
+
+    .badge.bg-warning {
+        background: linear-gradient(90deg, #f59e0b, #f97316) !important;
+        color: #111827 !important;
+    }
+
+    .badge.bg-secondary {
+        background: rgba(100,116,139,0.18) !important;
+        color: #334155 !important;
+    }
+
+/* ================================
+   TABLES
+================================ */
+
+.table {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+    .table thead {
+        background: rgba(15, 23, 42, 0.04);
+    }
+
+/* ================================
+   FORMS
+================================ */
+
+.form-control,
+.form-select,
+.input-group-text {
+    border-radius: 12px;
+    border-color: var(--border);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: rgba(79,70,229,0.45);
+        box-shadow: 0 0 0 0.2rem rgba(79,70,229,0.12);
+    }
+
+/* ================================
+   FOOTER
+================================ */
+
+.footer {
+    background: transparent;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding: 18px 0;
+}
+/* ================= TEAM PREMIUM STYLE ================= */
+
+.team-member {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+}
+
+    .team-member:hover {
+        background: linear-gradient(90deg, rgba(79,70,229,0.12), rgba(14,165,233,0.12));
+        transform: scale(1.03);
+    }

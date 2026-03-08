@@ -1,0 +1,83 @@
+﻿@model BlogManagementSystem.ViewModels.AdminDashboardVm
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4 fw-bold">Admin Dashboard</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Users</h6>
+                <h2 class="fw-bold">@Model.TotalUsers</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Posts</h6>
+                <h2 class="fw-bold">@Model.TotalPosts</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Published</h6>
+                <h2 class="fw-bold text-success">@Model.PublishedPosts</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Drafts</h6>
+                <h2 class="fw-bold text-secondary">@Model.DraftPosts</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 h-100 @(Model.PendingComments > 0 ? "border border-danger" : "")">
+            <div class="card-body">
+                <h6 class="text-muted">Pending Comments</h6>
+                <h2 class="fw-bold @(Model.PendingComments > 0 ? "text-danger" : "")">
+                    @Model.PendingComments
+                </h2>
+
+                @if (Model.PendingComments > 0)
+                {
+                    <a asp-area="" asp-controller="Comments" asp-action="Moderate" class="btn btn-sm btn-danger mt-2">
+                        Moderate Now
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Categories</h6>
+                <h2 class="fw-bold">@Model.TotalCategories</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Tags</h6>
+                <h2 class="fw-bold">@Model.TotalTags</h2>
+            </div>
+        </div>
+    </div>
+
+</div>

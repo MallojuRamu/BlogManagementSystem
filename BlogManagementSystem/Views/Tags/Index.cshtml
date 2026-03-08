@@ -1,0 +1,78 @@
+﻿@model IEnumerable<BlogManagementSystem.Models.Tag>
+@{
+    ViewData["Title"] = "Tags";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+    <div>
+        <h2 class="mb-1">
+            <i class="bi bi-tags me-2"></i>Tags
+        </h2>
+        <div class="text-muted">Manage post tags used for filtering and organization.</div>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> New Tag
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card shadow-soft">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-tag display-6 text-muted"></i>
+            <h5 class="mt-3 mb-1">No tags yet</h5>
+            <div class="text-muted mb-3">Create your first tag to improve post filtering.</div>
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i> Create Tag
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card shadow-soft">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Slug</th>
+                            <th class="text-end" style="width:200px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge badge-soft me-2">
+                                        <i class="bi bi-tag me-1"></i>@t.Name
+                                    </span>
+                                </td>
+
+                                <td class="text-muted">
+                                    <i class="bi bi-link-45deg me-1"></i>@t.Slug
+                                </td>
+
+                                <td class="text-end">
+                                    <a asp-action="Edit" asp-route-id="@t.Id"
+                                       class="btn btn-sm btn-outline-primary me-2">
+                                        <i class="bi bi-pencil me-1"></i> Edit
+                                    </a>
+
+                                    <a asp-action="Delete" asp-route-id="@t.Id"
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('Delete this tag?');">
+                                        <i class="bi bi-trash3 me-1"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

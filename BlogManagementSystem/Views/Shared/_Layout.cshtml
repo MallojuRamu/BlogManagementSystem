@@ -1,0 +1,254 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using BlogManagementSystem.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    string IsActive(string controller, string? action = null, string? area = null)
+    {
+        var c = (ViewContext.RouteData.Values["controller"]?.ToString() ?? "");
+        var a = (ViewContext.RouteData.Values["action"]?.ToString() ?? "");
+        var ar = (ViewContext.RouteData.Values["area"]?.ToString() ?? "");
+
+        if (!string.IsNullOrEmpty(area) && !string.Equals(ar, area, StringComparison.OrdinalIgnoreCase))
+            return "";
+
+        if (string.Equals(c, controller, StringComparison.OrdinalIgnoreCase) &&
+            (action == null || string.Equals(a, action, StringComparison.OrdinalIgnoreCase)))
+            return "active";
+
+        return "";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BlogManagementSystem</title>
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BlogManagementSystem.styles.css" asp-append-version="true" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- ✅ Force single-line tabs (no wrapping) -->
+    <style>
+        /* Keep nav items in a single line */
+        @@media (min-width: 992px) {
+            .navbar-nav.main-nav {
+                flex-wrap: nowrap !important;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+
+                .navbar-nav.main-nav .nav-link {
+                    font-size: .95rem;
+                    padding: .45rem .6rem !important;
+                }
+        }
+
+        /* Brand 2-line look */
+        .brand-title {
+            line-height: 1.05;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light mb-3">
+            <div class="container-fluid">
+
+                <!-- ✅ Brand (2 lines) -->
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-journal-text text-primary fs-5"></i>
+                    <div class="d-flex flex-column brand-title">
+                        <span class="fw-bold">BlogManagement</span>
+                        <span class="fw-bold text-primary">System</span>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <!-- ✅ Left nav (single line) -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 main-nav">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark @IsActive("Home", "Index")"
+                               asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door me-1"></i> Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark @IsActive("Posts", "Index")"
+                               asp-area="" asp-controller="Posts" asp-action="Index">
+                                <i class="bi bi-newspaper me-1"></i> Posts
+                            </a>
+                        </li>
+
+                        @* ✅ Privacy removed *@
+
+                        @if (SignInManager.IsSignedIn(User) && (User.IsInRole("Admin") || User.IsInRole("Author")))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Posts", "Manage")"
+                                   asp-area="" asp-controller="Posts" asp-action="Manage">
+                                    <i class="bi bi-pencil-square me-1"></i> Write
+                                </a>
+                            </li>
+                        }
+
+                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Categories", "Index")"
+                                   asp-area="" asp-controller="Categories" asp-action="Index">
+                                    <i class="bi bi-folder2-open me-1"></i> Categories
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Tags", "Index")"
+                                   asp-area="" asp-controller="Tags" asp-action="Index">
+                                    <i class="bi bi-tags me-1"></i> Tags
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Comments", "Moderate")"
+                                   asp-area="" asp-controller="Comments" asp-action="Moderate">
+                                    <i class="bi bi-chat-dots me-1"></i> Moderate
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Posts", "Trash")"
+                                   asp-area="" asp-controller="Posts" asp-action="Trash">
+                                    <i class="bi bi-trash3 me-1"></i> Trash
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Users", "Index", "Admin")"
+                                   asp-area="Admin" asp-controller="Users" asp-action="Index">
+                                    <i class="bi bi-people me-1"></i> Users
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Dashboard", "Index", "Admin")"
+                                   asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                    <i class="bi bi-speedometer2 me-1"></i> Admin
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Right nav -->
+                    <ul class="navbar-nav ms-auto">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-dark">
+                                    <i class="bi bi-person-circle me-1"></i> @(User.Identity?.Name)
+                                </span>
+                            </li>
+
+                            <li class="nav-item">
+                                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-link nav-link text-dark" type="submit">
+                                        <i class="bi bi-box-arrow-right me-1"></i> Logout
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Account", "Login")"
+                                   asp-area="" asp-controller="Account" asp-action="Login">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @IsActive("Account", "Register")"
+                                   asp-area="" asp-controller="Account" asp-action="Register">
+                                    <i class="bi bi-person-plus me-1"></i> Register
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container page @($"{ViewContext.RouteData.Values["controller"]}-page") @($"{ViewContext.RouteData.Values["area"]}-area")">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - BlogManagementSystem
+            @* ✅ removed Privacy link *@
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+        <div id="toastContainer"></div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- TinyMCE -->
+    <script src="https://cdn.tiny.cloud/1/1pf9t05ag752fv6wqqd1ibwuay93axwxf7aj9baaz7k92dto/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+
+    <!-- Toast script -->
+    <script>
+        function showToast(message, type) {
+            type = type || "success";
+
+            const html = `
+            <div class="toast align-items-center text-bg-${type} border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">${message}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>`;
+
+            const container = document.getElementById("toastContainer");
+            container.insertAdjacentHTML("beforeend", html);
+
+            const toastEl = container.lastElementChild;
+            const bsToast = new bootstrap.Toast(toastEl, { delay: 2500 });
+            bsToast.show();
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const msg = '@TempData["ToastMessage"]';
+            const type = '@TempData["ToastType"]';
+            if (msg) showToast(msg, type || "success");
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

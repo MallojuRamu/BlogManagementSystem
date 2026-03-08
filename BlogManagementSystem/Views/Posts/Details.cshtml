@@ -1,0 +1,100 @@
+﻿@model BlogManagementSystem.Models.Post
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="mb-3">
+    <h2 class="mb-1">@Model.Title</h2>
+    <div class="text-muted">
+        By @(Model.Author?.DisplayName ?? Model.Author?.Email ?? "Unknown")
+        @if (Model.Category != null)
+        {
+            <span> • Category: <strong>@Model.Category.Name</strong></span>
+        }
+        • @(Model.PublishedAt?.ToLocalTime().ToString("dd MMM yyyy") ?? "")
+    </div>
+
+    @* Tags *@
+    @if (Model.PostTags != null && Model.PostTags.Any())
+    {
+        <div class="mt-2">
+            @foreach (var pt in Model.PostTags)
+            {
+                <span class="badge bg-light text-dark me-1">@pt.Tag?.Name</span>
+            }
+        </div>
+    }
+</div>
+
+<hr />
+
+<div class="mt-3">
+    @Html.Raw(Model.Content)
+</div>
+
+<hr />
+
+<h4 class="mt-4">Comments</h4>
+
+@{
+    var approvedComments = Model.Comments?
+        .Where(c => c.Status == BlogManagementSystem.Models.CommentStatus.Approved)
+        .OrderByDescending(c => c.CreatedAt)
+        .ToList();
+}
+
+@if (approvedComments != null && approvedComments.Any())
+{
+    foreach (var comment in approvedComments)
+    {
+        <div class="border rounded p-3 mb-3">
+            <div class="d-flex justify-content-between">
+                <strong>@comment.AuthorName</strong>
+                <small class="text-muted">@comment.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</small>
+            </div>
+            <p class="mb-0">@comment.Content</p>
+        </div>
+    }
+}
+else
+{
+    <p class="text-muted">No comments yet.</p>
+}
+
+<hr />
+
+<h5 class="mt-4">Leave a Comment</h5>
+@if (TempData["CommentSuccess"] != null)
+{
+    <div class="alert alert-success">@TempData["CommentSuccess"]</div>
+}
+@if (TempData["CommentError"] != null)
+{
+    <div class="alert alert-danger">Comment failed: @TempData["CommentError"]</div>
+}
+
+<form asp-controller="Comments" asp-action="Create" method="post" class="mb-4">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="PostId" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input name="AuthorName" class="form-control" required maxlength="80" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email (optional)</label>
+        <input name="Email" class="form-control" maxlength="120" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Comment</label>
+        <textarea name="Content" class="form-control" rows="4" required maxlength="1000"></textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Submit Comment</button>
+</form>
+
+<p class="text-muted">
+    Your comment will appear after admin approval.
+</p>

@@ -1,0 +1,150 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="card shadow-soft border-0 overflow-hidden mb-4">
+    <div class="card-body p-4 p-md-5">
+        <div class="row align-items-center g-4">
+            <div class="col-md-7">
+                <div class="text-muted mb-2">
+                    <span class="badge bg-light text-dark border">
+                        <i class="bi bi-journal-text me-1"></i> Blog Management System
+                    </span>
+                </div>
+
+                <h1 class="display-6 fw-bold mb-2">Write. Publish. Moderate. Manage.</h1>
+                <p class="text-muted mb-4">
+                    A professional mini CMS built with ASP.NET Core MVC — roles, posts, tags, categories, and comment moderation.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Posts" asp-action="Index" class="btn btn-primary">
+                        <i class="bi bi-eye me-1"></i> Browse Posts
+                    </a>
+
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        @if (User.IsInRole("Admin") || User.IsInRole("Author"))
+                        {
+                            <a asp-controller="Posts" asp-action="Manage" class="btn btn-outline-secondary">
+                                <i class="bi bi-pencil-square me-1"></i> Write
+                            </a>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-speedometer2 me-1"></i> Admin Dashboard
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary">
+                            <i class="bi bi-person-plus me-1"></i> Create account
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="p-4 border rounded bg-light">
+                    <h5 class="mb-3"><i class="bi bi-stars me-2"></i>Features</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>Role-based access (Admin/Author/Reader)</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>CRUD posts + categories + tags</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>Comments with approve/reject moderation</li>
+                        <li class="mb-0"><i class="bi bi-check2-circle me-2"></i>Soft delete + trash restore</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-soft h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-light text-dark border"><i class="bi bi-pencil-square"></i></span>
+                    <h6 class="mb-0">Author-friendly editor</h6>
+                </div>
+                <div class="text-muted">Create posts fast with categories, tags, and rich content.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-soft h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-light text-dark border"><i class="bi bi-shield-check"></i></span>
+                    <h6 class="mb-0">Moderation built-in</h6>
+                </div>
+                <div class="text-muted">Approve or reject comments to keep your blog clean.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-soft h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-light text-dark border"><i class="bi bi-gear"></i></span>
+                    <h6 class="mb-0">Admin controls</h6>
+                </div>
+                <div class="text-muted">Manage users, roles, posts, tags, categories, and trash.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= TEAM SECTION ================= -->
+<!-- ================= PREMIUM TEAM SECTION ================= -->
+<div class="card shadow-soft mt-5 border-0">
+    <div class="card-body py-5">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">
+                <i class="bi bi-people-fill me-2"></i>
+                Team <span class="text-primary">Synergy</span>
+            </h2>
+            <p class="text-muted">
+                Designed and Developed as part of our Mini Project.
+            </p>
+        </div>
+
+        <div class="mx-auto" style="max-width: 500px;">
+
+            <div class="team-member text-center py-3">
+                <h5 class="fw-semibold mb-0">Ch. Tharun</h5>
+            </div>
+
+            <hr class="opacity-25">
+
+            <div class="team-member text-center py-3">
+                <h5 class="fw-semibold mb-0">N. Lakshmi Priya</h5>
+            </div>
+
+            <hr class="opacity-25">
+
+            <div class="team-member text-center py-3">
+                <h5 class="fw-semibold mb-0">D. Sneha</h5>
+            </div>
+
+            <hr class="opacity-25">
+
+            <div class="team-member text-center py-3">
+                <h5 class="fw-semibold mb-0">S. Mounika</h5>
+            </div>
+
+            <hr class="opacity-25">
+
+            <div class="team-member text-center py-3">
+                <h5 class="fw-semibold mb-0">M. Ramu</h5>
+            </div>
+
+        </div>
+
+    </div>
+</div>

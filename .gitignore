@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# User specific
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Database
+*.db
+
+# Local settings
+appsettings.Development.json
